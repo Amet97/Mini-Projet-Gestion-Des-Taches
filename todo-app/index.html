@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Tâches Personnelles</title>
+    <!-- Chargement de Tailwind CSS pour le style (pour la démo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Dans un vrai projet, vous feriez ceci : -->
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <!-- Pour cette démo, le CSS est intégré ici pour le style. -->
+    <style>
+        /* Le contenu de style.css serait ici */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .task-item {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+        .task-done {
+            background-color: #ecfdf5;
+            text-decoration: line-through;
+            opacity: 0.7;
+            border-left: 6px solid #10b981;
+        }
+        .task-todo {
+            background-color: #ffffff;
+            border-left: 6px solid #3b82f6;
+        }
+        .icon-btn {
+            transition: transform 0.15s ease, background-color 0.15s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .icon-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
+        }
+        #taskList::-webkit-scrollbar {
+            width: 8px;
+        }
+        #taskList::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 flex justify-center items-start">
+
+    <div class="w-full max-w-2xl bg-white p-6 sm:p-8 rounded-xl shadow-2xl">
+        
+        <!-- En-tête de l'application -->
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Liste de Tâches <span class="text-blue-600">Pro</span></h1>
+            <p id="taskCounter" class="text-sm font-medium text-gray-500"></p>
+        </header>
+
+        <!-- Formulaire d'ajout de tâche -->
+        <form id="addTaskForm" class="mb-8 space-y-4 p-4 bg-gray-50 rounded-lg shadow-inner">
+            <h2 class="text-xl font-semibold text-gray-800">Ajouter une nouvelle tâche</h2>
+            
+            <!-- Champ Titre -->
+            <div>
+                <label for="taskTitle" class="block text-sm font-medium text-gray-700 mb-1">Titre (Obligatoire)</label>
+                <input type="text" id="taskTitle" placeholder="Ex: Réviser l'UML" required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+            </div>
+
+            <!-- Champ Description -->
+            <div>
+                <label for="taskDescription" class="block text-sm font-medium text-gray-700 mb-1">Description (Facultative)</label>
+                <textarea id="taskDescription" rows="2" placeholder="Détails: Revoir les diagrammes de classe et de séquence."
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-900"></textarea>
+            </div>
+
+            <!-- Bouton d'ajout -->
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 ease-in-out transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline mr-2" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+                Ajouter la Tâche
+            </button>
+        </form>
+        
+        <!-- Barre de filtres -->
+        <div class="mb-6 flex space-x-2 p-2 bg-gray-100 rounded-lg">
+            <button data-filter="all" class="filter-btn text-sm font-medium px-4 py-2 rounded-lg bg-blue-600 text-white shadow-md transition duration-150">Toutes</button>
+            <button data-filter="todo" class="filter-btn text-sm font-medium px-4 py-2 rounded-lg hover:bg-white transition duration-150 text-gray-700">À Faire</button>
+            <button data-filter="done" class="filter-btn text-sm font-medium px-4 py-2 rounded-lg hover:bg-white transition duration-150 text-gray-700">Terminées</button>
+        </div>
+
+        <!-- Liste des tâches (conteneur vide) -->
+        <div id="taskList" class="space-y-3 max-h-[50vh] overflow-y-auto pr-2">
+            <!-- Les tâches seront injectées ici par JavaScript -->
+            <p id="noTasksMessage" class="text-center text-gray-500 italic p-8">Chargement...</p>
+        </div>
+
+    </div>
+
+    <!-- Chargement du script JavaScript -->
+    <script src="app.js"></script>
+    
+</body>
+</html>
